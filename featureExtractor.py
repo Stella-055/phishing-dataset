@@ -46,7 +46,7 @@ feature_df = df["url"].apply(extract_features).apply(pd.Series)
 # Keep URL + features + label
 final_df = pd.concat([df["url"], feature_df, df["label"]], axis=1)
 
-# Save features dataset
+
 final_df.to_csv("url_features.csv", index=False)
 
 print("Features extracted:", final_df.shape)
