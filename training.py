@@ -38,6 +38,9 @@ df_for_mrmr = df_for_mrmr.rename(columns={"label": "target"})
 
 
 selected_features = pymrmr.mRMR(df_for_mrmr, 'MIQ', 20)
+
+selected_features = [f for f in selected_features if f != "target"]
+selected_features = list(dict.fromkeys(selected_features)) 
 print("Selected features (MRMR):", selected_features)
 
 
