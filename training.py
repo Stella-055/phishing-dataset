@@ -13,7 +13,7 @@ df = pd.read_csv("url_features.csv")
 df = df.drop_duplicates()
 df = df.dropna()
 
-
+# Remove low variance features(constants)
 selector = VarianceThreshold(threshold=0.01)
 X_features = df.drop(columns=["url", "label"])
 X_no_low_var = selector.fit_transform(X_features)
@@ -32,7 +32,7 @@ print("Dataset shape:", X.shape, "Labels:", y.shape)
 
 
 
-# MRMR feature selection
+
 df_for_mrmr = pd.concat([X, y], axis=1)
 df_for_mrmr = df_for_mrmr.rename(columns={"label": "target"})
 
