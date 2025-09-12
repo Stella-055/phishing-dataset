@@ -32,7 +32,7 @@ print("Dataset shape:", X.shape, "Labels:", y.shape)
 
 
 
-
+# MRMR feature selection
 df_for_mrmr = pd.concat([X, y], axis=1)
 df_for_mrmr = df_for_mrmr.rename(columns={"label": "target"})
 
