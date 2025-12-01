@@ -39,7 +39,6 @@ def extract_features(url):
     features["https"] = 1 if parsed.scheme == "https" else 0
     
     return features
-
 # Apply feature extraction
 feature_df = df["url"].apply(extract_features).apply(pd.Series)
 
