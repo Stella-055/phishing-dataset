@@ -18,47 +18,7 @@ else:
 
 # Save raw URLs into a CSV
 df_urls = pd.DataFrame(phishing_urls, columns=["url"])
-df_urls.to_csv("phishing_urls2.csv", index=False)
-print("Saved phishing URLs to phishing_urls.csv")
+df_urls.to_csv("openphish_urls.csv", index=False)
 
-# ---------------------------------
-# Step 2: Extract URL-based features
-# ---------------------------------
-def extract_features(url):
-    features = {}
-    
-    # Length of URL
-    features['url_length'] = len(url)
-    
-    # Number of dots
-    features['num_dots'] = url.count('.')
-    
-    # Presence of '@'
-    features['has_at_symbol'] = int('@' in url)
-    
-    # Presence of '-'
-    features['has_dash'] = int('-' in url)
-    
-    # Check if domain is an IP address
-    domain = urlparse(url).netloc
-    features['is_ip'] = int(bool(re.match(r'^\d+\.\d+\.\d+\.\d+$', domain)))
-    
-    # HTTPS present
-    features['https'] = int(urlparse(url).scheme == 'https')
-    
-    # Suspicious keywords
-    suspicious_keywords = ["login", "verify", "secure", "update", "account", "banking"]
-    features['has_suspicious_keyword'] = int(any(word in url.lower() for word in suspicious_keywords))
-    
-    return features
+print("Saved phishing URLs to openphish_urls.csv")
 
-# Apply feature extraction
-features_list = [extract_features(u) for u in phishing_urls]
-
-df_features = pd.DataFrame(features_list)
-df_features["url"] = phishing_urls
-df_features["label"] = 1  # 1 = phishing
-
-# Save features to CSV
-df_features.to_csv("phishing_features2.csv", index=False)
-print("Saved phishing features to phishing_features.csv")
